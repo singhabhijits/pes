@@ -36,9 +36,13 @@ import { generateQrPdfBundle } from "../../controllers/teacher/generateExamQrPdf
 import { handleBulkUploadScans } from "../../controllers/teacher/handleBulkUploadScans.controller.ts";
 import { generateTicketsForPendingEvaluations } from "../../controllers/teacher/markUnevaluated.controller.ts";
 import { generateEvaluationStatistics } from "../../controllers/teacher/statistics.controller.ts";
+import { MAX_UPLOAD_SIZE_BYTES } from "../../utils/uploadLimits.ts";
 
 const router = Router();
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_UPLOAD_SIZE_BYTES },
+});
 
 // Courses
 router.get("/courses", authMiddleware, getTeacherCourses);

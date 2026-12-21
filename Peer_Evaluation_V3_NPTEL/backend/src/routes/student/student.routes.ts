@@ -28,8 +28,9 @@ import {
 } from "../../controllers/student/enrollment.controller.ts";
 import { getAnswerKeyPdf } from "../../controllers/student/answerKeyPdf.controller.ts";
 import { getQuestionPaperPdf } from "../../controllers/student/questionPaperPdf.controller.ts";
+import { MAX_UPLOAD_SIZE_BYTES } from "../../utils/uploadLimits.ts";
 const router = Router();
-const upload = multer();
+const upload = multer({ limits: { fileSize: MAX_UPLOAD_SIZE_BYTES } });
 
 router.get("/profile", authMiddleware, getStudentProfile);
 router.get("/courses", authMiddleware, getStudentCourses);

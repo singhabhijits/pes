@@ -22,7 +22,9 @@ import "./models/Flag.ts";
 import "./models/UIDMap.ts";
 
 import cors from 'cors';
+import multer from 'multer';
 import dotenv from "dotenv";
+import { MAX_UPLOAD_SIZE_MB } from "./utils/uploadLimits.ts";
 dotenv.config();
 
 const app = express();
@@ -79,6 +81,13 @@ app.use('/api/dashboard', dashboardRoutes);
 //app.use('/api/teacher', teacherEnrollRoutes);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
+    res.status(413).json({
+      error: `Uploaded file exceeds the ${MAX_UPLOAD_SIZE_MB} MB limit.`,
+    });
+    return;
+  }
+
   console.error("Unhandled error:", err);
   res.status(500).json({ error: "Something went wrong on the server." });
 });

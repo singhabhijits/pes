@@ -29,6 +29,8 @@ Peer Evaluation System is an open-source web application currently in developmen
 
 > The backend runs on **port 5000** by default.
 
+PDF uploads are limited to **20 MB per file**.
+
 ### 📚 Student APIs
 
 For details about student-related API endpoints, check:  
